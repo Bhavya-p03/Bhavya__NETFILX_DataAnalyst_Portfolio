@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0B0D;
+    color: #E5E5E5;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.font-sans {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom Dark Scrollbar for Horizontal Carousels & Page */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272E;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E50914;
+}
+
+/* Outlined Top 5 Numerals */
+.top-pick-numeral {
+  font-family: 'Bebas Neue', sans-serif;
+  color: #0B0B0D;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.38);
+  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+  line-height: 0.82;
+  user-select: none;
+}
+
+.group:hover .top-pick-numeral {
+  -webkit-text-stroke: 3px #E50914;
+}
+
+/* Dedicated A4/Letter Print Stylesheet for Recruiter Resume Export */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    position: static !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}
